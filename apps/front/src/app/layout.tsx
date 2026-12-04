@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Bricolage_Grotesque, JetBrains_Mono, Public_Sans } from "next/font/google";
 
 import "./globals.css";
@@ -57,7 +58,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${display.variable} ${corpo.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Métricas de acesso (pulso, o Umami da VPS). O Caddy serve /p.js e a coleta em /api/p nesta
+            mesma origem; o runtime do Next injeta o script e o 'strict-dynamic' da CSP o aceita. Query
+            string (convite, token de link) não vai para as métricas. */}
+        <Script
+          src="/p.js"
+          strategy="afterInteractive"
+          data-website-id="61212be2-a0ee-4d73-bd00-19f7258cedd7"
+          data-domains="gas.imp-software.cloud"
+          data-exclude-search="true"
+        />
+      </body>
     </html>
   );
 }
